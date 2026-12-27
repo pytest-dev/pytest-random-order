@@ -36,12 +36,11 @@ def _shuffle_items(items, bucket_key=None, disable=None, seed=None, session=None
     it belongs to.
     """
 
-    if seed is not None:
-        random.seed(seed)
+    rng = random.Random(seed)
 
     # If `bucket_key` is falsey, shuffle is global.
     if not bucket_key and not disable:
-        random.shuffle(items)
+        rng.shuffle(items)
         return
 
     def get_full_bucket_key(item):
@@ -73,18 +72,18 @@ def _shuffle_items(items, bucket_key=None, disable=None, seed=None, session=None
             continue
 
         if not full_bucket_key.disabled:
-            random.shuffle(buckets[full_bucket_key])
+            rng.shuffle(buckets[full_bucket_key])
 
     # Shuffle buckets
 
     # Only the first bucket can be FAILED_FIRST_LAST_FAILED_BUCKET_KEY
     if bucket_keys and bucket_keys[0].bucket == FAILED_FIRST_LAST_FAILED_BUCKET_KEY:
         new_bucket_keys = list(buckets.keys())[1:]
-        random.shuffle(new_bucket_keys)
+        rng.shuffle(new_bucket_keys)
         new_bucket_keys.insert(0, bucket_keys[0])
     else:
         new_bucket_keys = list(buckets.keys())
-        random.shuffle(new_bucket_keys)
+        rng.shuffle(new_bucket_keys)
 
     items[:] = [item for bk in new_bucket_keys for item in buckets[bk]]
     return

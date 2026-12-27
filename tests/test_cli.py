@@ -1,3 +1,16 @@
+import random
+from unittest.mock import Mock
+
+from random_order.plugin import pytest_addoption
+
+
+def test_default_seed_preserves_global_random_state():
+    parser = Mock()
+    state = random.getstate()
+    pytest_addoption(parser)
+    assert random.getstate() == state
+
+
 def test_help_message(testdir):
     result = testdir.runpytest(
         "--help",

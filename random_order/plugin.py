@@ -32,7 +32,7 @@ def pytest_addoption(parser):
         "--random-order-seed",
         action="store",
         dest="random_order_seed",
-        default=Config.default_value(str(random.randint(1, 1000000))),
+        default=Config.default_value(str(random.SystemRandom().randint(1, 1000000))),
         help="Randomise test order using a specific seed.",
     )
 
