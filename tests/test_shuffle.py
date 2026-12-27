@@ -1,3 +1,5 @@
+import random
+
 import pytest
 
 from random_order.shuffler import _shuffle_items
@@ -170,6 +172,13 @@ def test_shuffle_respects_two_distinct_disabled_groups_in_one_bucket():
             return
 
     assert False
+
+
+@pytest.mark.parametrize("key", [None, modulus_2_key])
+def test_shuffle_preserves_global_random_state(key):
+    state = random.getstate()
+    _shuffle_items(list(range(20)), bucket_key=key, seed="42")
+    assert random.getstate() == state
 
 
 def test_shuffle_respects_seed():
